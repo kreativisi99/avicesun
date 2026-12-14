@@ -37,72 +37,51 @@ body{
   position:relative;
   overflow-x:hidden;
 }
-.leaf-top,.leaf-bot{
-  position:fixed;
-  pointer-events:none;
-  z-index:0;
-  opacity:.42;
-}
+.leaf-top,.leaf-bot{position:fixed;pointer-events:none;z-index:0;opacity:.42}
 .leaf-top{top:-12px;right:-16px;width:190px}
 .leaf-bot{bottom:-18px;left:-18px;width:180px}
-main{
-  position:relative;
-  z-index:1;
-  max-width:480px;
-  margin:0 auto;
-  padding:34px 20px 44px;
-}
-h1,h2,.t{font-family:Nunito,system-ui,sans-serif}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:34px 20px 60px}
+h1,h2,.t,button,input,select{font-family:Nunito,system-ui,sans-serif}
+
+/* Avatar / PP */
+.av-wrap{position:relative;display:inline-block}
 .av{
-  width:68px;
-  height:68px;
-  border-radius:50%;
-  background:var(--teal);
-  color:var(--ivory);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width:72px;height:72px;border-radius:50%;
+  background:var(--teal);color:var(--ivory);
+  display:flex;align-items:center;justify-content:center;
   font:800 32px Nunito,sans-serif;
-  position:relative;
+  position:relative;overflow:hidden;
   box-shadow:0 6px 18px #0d56491a;
+  border:2.5px solid #ffffff;
 }
-.av:after{
-  content:"";
-  position:absolute;
-  right:-2px;
-  top:2px;
-  width:16px;
-  height:16px;
-  border-radius:50%;
-  background:var(--must);
-  border:3px solid var(--bg);
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av-dot{
+  position:absolute;right:0;top:2px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--must);border:3px solid var(--bg);
+  z-index:2;
 }
+
 h1{margin:16px 0 4px;font-size:34px;line-height:1.1;font-weight:800}
-.sub{margin:0;font-weight:500;color:var(--mut);font-size:15.5px}
-.in{margin:18px 0 0;max-width:410px;font-size:16.5px;line-height:1.55}
+.sub{margin:0;font-weight:500;color:var(--mut);font-size:15.5px;font-family:Figtree,sans-serif}
+.in{margin:18px 0 0;max-width:410px;font-size:16.5px;line-height:1.55;font-family:Figtree,sans-serif}
 .in b{font-weight:600;background:linear-gradient(transparent 58%,#e7ad5466 58%)}
+
 h2{
-  margin:34px 0 12px;
-  font-size:20.5px;
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  gap:10px;
+  margin:34px 0 12px;font-size:20.5px;font-weight:800;
+  display:flex;align-items:center;gap:10px;
 }
 h2:after{content:"";flex:1;height:2px;border-radius:2px;background:var(--line)}
-.note{margin:-6px 0 12px;font-size:14.5px;color:var(--mut)}
+.note{margin:-6px 0 12px;font-size:14.5px;color:var(--mut);font-family:Figtree,sans-serif}
+
+/* Kartu */
+.card-box{position:relative;margin-bottom:11px;transition:transform .15s}
+.card-box.dragging{opacity:.45}
 .it{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  text-decoration:none;
-  color:inherit;
-  background:var(--card);
-  border:1.5px solid var(--line);
-  border-radius:22px;
-  padding:16px 16px;
-  margin-bottom:11px;
-  min-height:68px;
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;color:inherit;
+  background:var(--card);border:1.5px solid var(--line);
+  border-radius:22px;padding:16px;min-height:68px;
   box-shadow:0 3px 12px #0d56490a;
   -webkit-tap-highlight-color:transparent;
   transition:transform .15s;
@@ -110,72 +89,105 @@ h2:after{content:"";flex:1;height:2px;border-radius:2px;background:var(--line)}
 .it:active{transform:scale(.985)}
 .it .tx{flex:1;min-width:0}
 .t{margin:0;font-size:18px;font-weight:800;line-height:1.25}
-.s{margin:3px 0 0;font-size:14.5px;color:var(--mut);line-height:1.4}
+.s{margin:3px 0 0;font-size:14.5px;color:var(--mut);line-height:1.4;font-family:Figtree,sans-serif}
 .bd{
-  display:inline-block;
-  margin-top:7px;
+  display:inline-block;margin-top:7px;
   font:600 12.5px Figtree,sans-serif;
-  padding:4px 11px;
-  border-radius:999px;
-  background:var(--aqua);
-  color:#0d5649;
+  padding:4px 11px;border-radius:999px;
+  background:var(--aqua);color:#0d5649;
 }
 .ar{
-  flex:none;
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  background:#f4e9dc;
-  border:1.5px solid #0d564933;
-  color:var(--teal);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:17px;
-  font-weight:700;
+  flex:none;width:36px;height:36px;border-radius:50%;
+  background:#f4e9dc;border:1.5px solid #0d564933;
+  color:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;
 }
 .ic{
-  flex:none;
-  width:46px;
-  height:46px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:20px;
+  flex:none;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
 }
 .ic-aqua{background:#b9d5d066;color:#0d5649}
 .ic-must{background:#e7ad5445;color:#7a4e09}
 .ic-terra{background:#d9876838;color:#8c3c20}
 .ic-teal{background:#0d564918;color:#0d5649}
+
+/* Kartu Unggulan */
 .ft{
-  display:block;
-  padding:22px 20px 20px;
+  display:block;padding:22px 20px 20px;
   background:linear-gradient(145deg,#ffffff 65%,#f7efe5 100%);
-  color:var(--tx);
-  border:2px solid #b9d5d0;
-  border-radius:26px;
-  margin-bottom:13px;
-  box-shadow:0 8px 24px #0d564912;
+  color:var(--tx);border:2px solid #b9d5d0;
+  border-radius:26px;box-shadow:0 8px 24px #0d564912;
 }
 .ft .t{font-size:23px;line-height:1.2}
 .ft .s{color:var(--mut);font-size:15.5px;margin-top:5px}
 .ft .bd{background:#e7ad5455;color:#0d5649;font-size:13.5px;padding:4px 12px}
 .ft .go{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin-top:16px;
-  padding:14px 18px;
-  border-radius:999px;
-  background:var(--terra);
-  color:#fff;
-  font:800 17px Nunito,sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:16px;padding:14px 18px;border-radius:999px;
+  background:var(--terra);color:#fff;font:800 17px Nunito,sans-serif;
 }
-.foot{margin:40px 0 0;text-align:center;font:italic 400 14px Figtree,sans-serif;color:var(--mut)}
-.foot a{color:inherit;text-decoration:none}
-#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0d5649;color:#f4e9dc;padding:10px 18px;border-radius:999px;font:600 14px Figtree,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30;white-space:nowrap}
+
+.foot{margin:42px 0 0;text-align:center;font:italic 400 14px Figtree,sans-serif;color:var(--mut);user-select:none}
+.foot span{cursor:pointer;padding:6px 12px}
+
+/* ================= UI ADMIN ================= */
+.adm-bar{
+  display:none;background:#0d5649;color:#f4e9dc;
+  padding:12px 16px;border-radius:18px;margin-bottom:18px;
+  box-shadow:0 8px 20px #0d564928;
+}
+body.admin .adm-bar{display:block}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.adm-badge{font-size:13px;font-weight:800;background:#e7ad54;color:#0d5649;padding:3px 10px;border-radius:999px}
+.adm-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.btn-s{
+  border:none;border-radius:999px;padding:8px 13px;
+  font-size:13px;font-weight:800;cursor:pointer;
+  background:#f4e9dc;color:#0d5649;
+}
+.btn-s.terra{background:#d98768;color:#fff}
+.btn-s.must{background:#e7ad54;color:#0d5649}
+.btn-s.ghost{background:#ffffff22;color:#f4e9dc}
+
+.item-tools{
+  display:none;gap:6px;margin-top:8px;justify-content:flex-end;align-items:center;
+}
+body.admin .item-tools{display:flex}
+.drag-grip{cursor:grab;font-size:13px;color:var(--mut);margin-right:auto;padding:4px 8px;background:#ffffffaa;border-radius:8px;border:1px dashed var(--line)}
+.tbtn{
+  border:1px solid var(--line);background:#fff;color:var(--teal);
+  border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:800;cursor:pointer;
+}
+.tbtn.del{color:#a83224;border-color:#a8322433}
+.add-card-btn{
+  display:none;width:100%;padding:12px;border-radius:16px;
+  border:2px dashed #0d564944;background:#ffffff88;color:var(--teal);
+  font-size:14.5px;font-weight:800;cursor:pointer;margin-top:4px;
+}
+body.admin .add-card-btn{display:block}
+
+/* Modal */
+.modal{
+  display:none;position:fixed;inset:0;background:#092b2588;
+  z-index:50;align-items:flex-end;justify-content:center;padding:14px;
+}
+.modal.open{display:flex}
+.sheet{
+  background:#fdf9f4;color:var(--tx);width:100%;max-width:480px;
+  border-radius:26px;padding:22px 20px 24px;max-height:88vh;overflow-y:auto;
+  box-shadow:0 16px 40px #00000033;
+}
+.sheet h3{margin:0 0 14px;font-size:20px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--mut)}
+.fld input,.fld select,.fld textarea{
+  width:100%;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fff;color:var(--tx);font:500 15px Figtree,sans-serif;
+}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet-act{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0d5649;color:#f4e9dc;padding:10px 18px;border-radius:999px;font:600 14px Figtree,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60;white-space:nowrap}
 #toast.on{opacity:1}
 </style>
 </head>
@@ -199,150 +211,282 @@ h2:after{content:"";flex:1;height:2px;border-radius:2px;background:var(--line)}
 </svg>
 
 <main>
-  <div class="av" aria-hidden="true">a</div>
-  <h1>Avisenna</h1>
-  <p class="sub">Digital Builder · Mom • Menulis 4 E-book otw 5</p>
-  <p class="in"><b>Mom improvement</b> dengan perspektif Islam, untuk para ibu pekerja keras yang ingin naik kelas, menjaga Qur’an, dan tetap berkarya.</p>
+  <!-- Panel Kontrol Admin (Hanya muncul saat Umma masuk Mode Admin) -->
+  <div class="adm-bar" id="admBar">
+    <div class="adm-top">
+      <span class="adm-badge">Mode Admin Aktif</span>
+      <button class="btn-s ghost" onclick="exitAdmin()">Selesai</button>
+    </div>
+    <div class="adm-btns">
+      <button class="btn-s must" onclick="openProfileModal()">Edit Profil &amp; PP</button>
+      <button class="btn-s" onclick="addSection()">+ Kategori</button>
+      <button class="btn-s" onclick="openSyncModal()">Sync Online</button>
+      <button class="btn-s terra" onclick="exportHtml()">Salin Kode HTML</button>
+    </div>
+  </div>
+
+  <div class="av-wrap">
+    <div class="av" id="avatarBox">a</div>
+    <span class="av-dot" aria-hidden="true"></span>
+  </div>
+  <h1 id="profName">Avisenna</h1>
+  <p class="sub" id="profSub">Digital Builder · Mom • Menulis 4 E-book otw 5</p>
+  <p class="in" id="profIntro"><b>Mom improvement</b> dengan perspektif Islam, untuk para ibu pekerja keras yang ingin naik kelas, menjaga Qur’an, dan tetap berkarya.</p>
+
   <div id="app"></div>
-  <p class="foot"><a href="https://www.instagram.com/avicesun" target="_blank" rel="noopener">@avicesun</a></p>
+
+  <p class="foot"><span id="secretTrigger" title="Tap 3x untuk Mode Admin">@avicesun</span></p>
 </main>
 
-<div id="toast">Link belum diisi</div>
+<!-- Modal Edit Profil & PP -->
+<div class="modal" id="profModal">
+  <div class="sheet">
+    <h3>Edit Profil &amp; Foto (PP)</h3>
+    <div class="fld">
+      <label>Ganti Foto Profil (Otomatis dikompres ringan)</label>
+      <input type="file" accept="image/*" id="ppFile" onchange="handlePP(event)">
+      <div style="margin-top:6px"><button type="button" class="tbtn" onclick="resetPP()">Pakai Inisial "a" Saja</button></div>
+    </div>
+    <div class="fld"><label>Nama Utama</label><input id="inName"></div>
+    <div class="fld"><label>Subjudul</label><input id="inSub"></div>
+    <div class="fld"><label>Teks Sorotan (Highlight Kuning)</label><input id="inBold"></div>
+    <div class="fld"><label>Kalimat Pengantar Lanjutan</label><textarea id="inDesc" rows="2"></textarea></div>
+    <div class="fld"><label>Ubah PIN Admin (4 angka)</label><input id="inPin" maxlength="6" inputmode="numeric"></div>
+    <div class="sheet-act">
+      <button class="tbtn" onclick="closeModal('profModal')">Batal</button>
+      <button class="btn-s terra" onclick="saveProfile()">Simpan Profil</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah / Edit Kartu -->
+<div class="modal" id="itemModal">
+  <div class="sheet">
+    <h3 id="itemModalTitle">Edit Kartu</h3>
+    <div class="fld"><label>Judul Kartu</label><input id="itTitle" placeholder="Contoh: Menghafal itu Mudah"></div>
+    <div class="fld"><label>Keterangan Singkat</label><input id="itSub" placeholder="Penjelasan 1 baris"></div>
+    <div class="row2">
+      <div class="fld"><label>Harga / Label Badge</label><input id="itPrice" placeholder="Rp25.000 / Gratis"></div>
+      <div class="fld"><label>Simbol / Emoji Ikon</label><input id="itEmoji" placeholder="📖"></div>
+    </div>
+    <div class="fld"><label>Link Tujuan (Mayar / Lynk.id / Web App)</label><input id="itLink" placeholder="https://..."></div>
+    <div class="row2">
+      <div class="fld">
+        <label>Warna Lingkaran Ikon</label>
+        <select id="itColor">
+          <option value="aqua">Dusty Aqua (Lembut)</option>
+          <option value="must">Warm Mustard (Hangat)</option>
+          <option value="terra">Terracotta (Aksen)</option>
+          <option value="teal">Deep Teal</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Model Kartu</label>
+        <select id="itFeat">
+          <option value="0">Kartu Standar</option>
+          <option value="1">Kartu Besar Unggulan</option>
+        </select>
+      </div>
+    </div>
+    <div class="fld"><label>Teks Tombol (Khusus Kartu Unggulan)</label><input id="itBtn" placeholder="Mulai menghafal"></div>
+    <div class="sheet-act">
+      <button class="tbtn" onclick="closeModal('itemModal')">Batal</button>
+      <button class="btn-s terra" onclick="saveItem()">Simpan Kartu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Sync Online (Firebase) -->
+<div class="modal" id="syncModal">
+  <div class="sheet">
+    <h3>Sync Online Otomatis (Opsional)</h3>
+    <p style="font-size:13.5px;color:var(--mut);margin-top:0">Jika diisi URL Firebase Realtime Database (contoh: <code>https://nama-project.firebaseio.com/linkbio.json</code>), setiap edit di browser langsung berubah untuk semua pengunjung tanpa buka GitHub lagi.</p>
+    <div class="fld"><label>URL Firebase JSON</label><input id="inFbUrl" placeholder="https://....firebaseio.com/linkbio.json"></div>
+    <div class="sheet-act">
+      <button class="tbtn" onclick="closeModal('syncModal')">Tutup</button>
+      <button class="btn-s terra" onclick="saveSync()">Simpan &amp; Sinkronkan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Tersimpan</div>
 
 <script>
-var KREATIVISI_LINK = "https://kreativisi.myr.id/bio";
-
-var G = [
-  {
-    h: "Bersama Al-Qur’an",
-    items: [
-      {
-        t: "Menghafal itu Mudah",
-        s: "E-book Al-Qur’an Membership — menumbuhkan 1 juz hafalan sebelum Ramadan.",
-        p: "Rp25.000",
-        l: "https://kreativisi.myr.id/catalog/e-book-al-quran-membership-menghafal-itu-mudah-oleh-avisenna-pramitasari-avicesun",
-        c: "must",
-        e: "📖",
-        f: 1,
-        b: "Mulai menghafal"
-      }
-    ]
+// DATA BAWAAN (Default)
+var DEFAULT_DATA = {
+  pin: "1234",
+  fbUrl: "",
+  profile: {
+    name: "Avisenna",
+    sub: "Digital Builder · Mom • Menulis 4 E-book otw 5",
+    bold: "Mom improvement",
+    desc: "dengan perspektif Islam, untuk para ibu pekerja keras yang ingin naik kelas, menjaga Qur’an, dan tetap berkarya.",
+    pp: ""
   },
-  {
-    h: "Ebook & panduan",
-    items: [
-      {
-        t: "Beberes Digital",
-        s: "E-book untuk merapikan hidup digital selangkah demi selangkah.",
-        p: "Rp15.000",
-        l: "",
-        c: "aqua",
-        e: "🗂️"
-      },
-      {
-        t: "Beberes Memori HP",
-        s: "Seri Beberes — biar HP kentang jadi lega tanpa drama hapus dadakan.",
-        p: "",
-        l: "",
-        c: "aqua",
-        e: "📱"
-      },
-      {
-        t: "Defrag Zona Nyaman",
-        s: "Menata ulang langkah dan kapasitas diri ibu.",
-        p: "",
-        l: "",
-        c: "terra",
-        e: "🌿"
-      },
-      {
-        t: "Bullying yang Tidak Kita Sadari di Rumah",
-        s: "Refleksi pengasuhan dan komunikasi hangat di rumah.",
-        p: "",
-        l: "",
-        c: "must",
-        e: "🏡"
-      }
-    ]
-  },
-  {
-    h: "Dari Kreativisi",
-    note: "Aplikasi ringan buatan studio Kreativisi. Datamu tersimpan di HP sendiri.",
-    items: [
-      {
-        t: "Jejak Harian",
-        s: "Papan kebiasaan harian anak.",
-        p: "VIP Rp29.000",
-        l: "https://jejak-harian.netlify.app",
-        c: "teal",
-        e: "✅"
-      },
-      {
-        t: "Little Roar",
-        s: "Little Voices, Big Roars.",
-        p: "VIP Rp29.000",
-        l: "https://littleroar.netlify.app",
-        c: "must",
-        e: "🦁"
-      },
-      {
-        t: "Huffazh Junior",
-        s: "Teman belajar Al-Qur’an untuk anak.",
-        p: "Gratis",
-        l: "https://huffazhjunior.netlify.app",
-        c: "aqua",
-        e: "✨"
-      },
-      {
-        t: "Lihat semua karya Kreativisi",
-        s: "Katalog lengkap produk digital & aplikasi.",
-        p: "",
-        l: "kreativisi.com",
-        c: "terra",
-        e: "🎨"
-      }
-    ]
-  }
-];
+  sections: [
+    {
+      h: "Bersama Al-Qur’an",
+      note: "",
+      items: [
+        {
+          t: "Menghafal itu Mudah",
+          s: "E-book Al-Qur’an Membership — menumbuhkan 1 juz hafalan sebelum Ramadan.",
+          p: "Rp25.000",
+          l: "https://kreativisi.myr.id/catalog/e-book-al-quran-membership-menghafal-itu-mudah-oleh-avisenna-pramitasari-avicesun",
+          c: "must",
+          e: "📖",
+          f: 1,
+          b: "Mulai menghafal"
+        }
+      ]
+    },
+    {
+      h: "Ebook & panduan",
+      note: "",
+      items: [
+        {t:"Beberes Digital",s:"E-book untuk merapikan hidup digital selangkah demi selangkah.",p:"Rp15.000",l:"",c:"aqua",e:"🗂️",f:0,b:""},
+        {t:"Beberes Memori HP",s:"Seri Beberes — biar HP kentang jadi lega tanpa drama hapus dadakan.",p:"",l:"",c:"aqua",e:"📱",f:0,b:""},
+        {t:"Defrag Zona Nyaman",s:"Menata ulang langkah dan kapasitas diri ibu.",p:"",l:"",c:"terra",e:"🌿",f:0,b:""},
+        {t:"Bullying yang Tidak Kita Sadari di Rumah",s:"Refleksi pengasuhan dan komunikasi hangat di rumah.",p:"",l:"",c:"must",e:"🏡",f:0,b:""}
+      ]
+    },
+    {
+      h: "Dari Kreativisi",
+      note: "Aplikasi ringan buatan studio Kreativisi. Datamu tersimpan di HP sendiri.",
+      items: [
+        {t:"Jejak Harian",s:"Papan kebiasaan harian anak.",p:"VIP Rp29.000",l:"https://jejak-harian.netlify.app",c:"teal",e:"✅",f:0,b:""},
+        {t:"Little Roar",s:"Little Voices, Big Roars.",p:"VIP Rp29.000",l:"https://littleroar.netlify.app",c:"must",e:"🦁",f:0,b:""},
+        {t:"Huffazh Junior",s:"Teman belajar Al-Qur’an untuk anak.",p:"Gratis",l:"https://huffazhjunior.netlify.app",c:"aqua",e:"✨",f:0,b:""},
+        {t:"Lihat semua karya Kreativisi",s:"Katalog lengkap produk digital & aplikasi.",p:"",l:"https://kreativisi.myr.id/bio",c:"terra",e:"🎨",f:0,b:""}
+      ]
+    }
+  ]
+};
 
-var app = document.getElementById("app");
-var toast = document.getElementById("toast");
-var timer;
+var STORE_KEY = "avicesun_bio_v1";
+var state = loadState();
+var editCtx = {sIdx:0, iIdx:-1};
+var tempPP = "";
 
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add("on");
-  clearTimeout(timer);
-  timer = setTimeout(function() { toast.classList.remove("on"); }, 2200);
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
 
-G.forEach(function(sec) {
-  var h2 = document.createElement("h2");
-  h2.textContent = sec.h;
-  app.appendChild(h2);
-
-  if (sec.note) {
-    var p = document.createElement("p");
-    p.className = "note";
-    p.textContent = sec.note;
-    app.appendChild(p);
+function persist(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  if(state.fbUrl){
+    fetch(state.fbUrl, {
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(state)
+    }).catch(function(){});
   }
+}
 
-  sec.items.forEach(function(item) {
-    var a = document.createElement("a");
-    a.className = item.f ? "it ft" : "it";
-    a.href = item.l || "#";
-    if (item.l) {
-      a.target = "_blank";
-      a.rel = "noopener";
-    } else {
-      a.addEventListener("click", function(ev) {
-        ev.preventDefault();
-        showToast("Link sedang disiapkan");
-      });
+// Ambil data online jika Firebase URL diisi
+if(state.fbUrl){
+  fetch(state.fbUrl).then(function(r){return r.json()}).then(function(remote){
+    if(remote && remote.sections){
+      state = remote;
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      render();
+    }
+  }).catch(function(){});
+}
+
+var toastEl = document.getElementById("toast"), tmr;
+function showToast(m){
+  toastEl.textContent = m;
+  toastEl.classList.add("on");
+  clearTimeout(tmr);
+  tmr = setTimeout(function(){ toastEl.classList.remove("on"); }, 2300);
+}
+
+function render(){
+  var p = state.profile;
+  var av = document.getElementById("avatarBox");
+  if(p.pp){
+    av.innerHTML = '<img src="'+p.pp+'" alt="Foto profil">';
+  }else{
+    av.textContent = (p.name||"a").charAt(0).toLowerCase();
+  }
+  document.getElementById("profName").textContent = p.name;
+  document.getElementById("profSub").textContent = p.sub;
+  document.getElementById("profIntro").innerHTML = '<b>'+esc(p.bold)+'</b> ' + esc(p.desc);
+
+  var app = document.getElementById("app");
+  app.innerHTML = "";
+
+  state.sections.forEach(function(sec, sIdx){
+    var h2 = document.createElement("h2");
+    h2.textContent = sec.h;
+    if(document.body.classList.contains("admin")){
+      var ren = document.createElement("button");
+      ren.className = "tbtn";
+      ren.textContent = "Ubah Judul";
+      ren.onclick = function(){
+        var nh = prompt("Nama kategori:", sec.h);
+        if(nh !== null && nh.trim()){ sec.h = nh.trim(); persist(); render(); }
+      };
+      h2.appendChild(ren);
+    }
+    app.appendChild(h2);
+
+    if(sec.note){
+      var nt = document.createElement("p");
+      nt.className = "note";
+      nt.textContent = sec.note;
+      app.appendChild(nt);
     }
 
-    if (item.f) {
+    sec.items.forEach(function(item, iIdx){
+      var wrap = document.createElement("div");
+      wrap.className = "card-box";
+      if(document.body.classList.contains("admin")){
+        wrap.draggable = true;
+        wrap.ondragstart = function(e){
+          wrap.classList.add("dragging");
+          e.dataTransfer.setData("text/plain", sIdx+":"+iIdx);
+        };
+        wrap.ondragend = function(){ wrap.classList.remove("dragging"); };
+        wrap.ondragover = function(e){ e.preventDefault(); };
+        wrap.ondrop = function(e){
+          e.preventDefault();
+          var from = e.dataTransfer.getData("text/plain").split(":");
+          var fs = +from[0], fi = +from[1];
+          var moved = state.sections[fs].items.splice(fi,1)[0];
+          state.sections[sIdx].items.splice(iIdx,0,moved);
+          persist(); render();
+        };
+      }
+
+      var a = document.createElement("a");
+      a.className = item.f ? "it ft" : "it";
+      a.href = item.l || "#";
+      if(item.l && !document.body.classList.contains("admin")){
+        a.target = "_blank"; a.rel = "noopener";
+      }else{
+        a.onclick = function(ev){
+          if(document.body.classList.contains("admin")){
+            ev.preventDefault(); openItemModal(sIdx, iIdx);
+          }else if(!item.l){
+            ev.preventDefault(); showToast("Link sedang disiapkan");
+          }
+        };
+      }
+
+      if(item.f){
+        a.innerHTML =
+          '<div class="tx">' +
+            '<p class="t">'+esc(item.t)+'</p>' +
+            (item.s ? '<p class="s">'+esc(item.s)+'</p>' : '') +
+            (item.p ? '<span class="bd">'+esc(item.p)+'</span>' : '') +
+          '</div>' +
+          '<div class="go">'+esc(item..f) {
       a.innerHTML =
         '<div class="tx">' +
           '<p class="t">' + item.t + '</p>' +
